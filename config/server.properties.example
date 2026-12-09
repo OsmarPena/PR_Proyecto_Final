@@ -3,3 +3,5 @@ puerto=5432
 nombreBD=trivia_db
 usuario=postgres
 password=CAMBIAR
+
+tcp.puerto=5443
