@@ -1,7 +1,7 @@
-package dao;
+package servidor.dao;
 
-import conexion.Conexion;
-import modelos.Usuario;
+import servidor.conexion.Conexion;
+import servidor.modelos.Usuario;
 import java.sql.*;
 
 public class UsuarioDAO {

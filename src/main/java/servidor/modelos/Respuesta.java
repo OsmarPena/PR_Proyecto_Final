@@ -1,4 +1,4 @@
-package modelos;
+package servidor.modelos;
 
 import java.time.LocalDateTime;
 

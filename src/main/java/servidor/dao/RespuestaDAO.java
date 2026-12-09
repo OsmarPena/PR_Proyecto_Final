@@ -1,7 +1,7 @@
-package dao;
+package servidor.dao;
 
-import conexion.Conexion;
-import modelos.Respuesta;
+import servidor.conexion.Conexion;
+import servidor.modelos.Respuesta;
 import java.sql.*;
 
 public class RespuestaDAO {

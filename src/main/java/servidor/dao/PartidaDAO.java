@@ -1,7 +1,7 @@
-package dao;
+package servidor.dao;
 
-import conexion.Conexion;
-import modelos.Partida;
+import servidor.conexion.Conexion;
+import servidor.modelos.Partida;
 import java.sql.*;
 
 public class PartidaDAO {

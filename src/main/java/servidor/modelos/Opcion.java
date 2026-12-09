@@ -1,4 +1,4 @@
-package modelos;
+package servidor.modelos;
 
 public class Opcion {
     private int idOpcion;

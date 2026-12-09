@@ -1,7 +1,7 @@
-package dao;
+package servidor.dao;
 
-import conexion.Conexion;
-import modelos.Pregunta;
+import servidor.conexion.Conexion;
+import servidor.modelos.Pregunta;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;

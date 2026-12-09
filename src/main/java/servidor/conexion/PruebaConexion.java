@@ -1,4 +1,4 @@
-package conexion;
+package servidor.conexion;
 
 import java.sql.Connection;
 import java.sql.SQLException;
