@@ -6,7 +6,7 @@ import java.sql.*;
 
 public class UsuarioDAO {
     public boolean insertar(Usuario usuario) throws SQLException {
-        String sql = "INSERT INTO usuarios(nombre, correo, password_hash) VALUES (?, ?, ?,)";
+        String sql = "INSERT INTO usuarios(nombre, correo, password_hash) VALUES (?, ?, ?)";
         try (Connection con = Conexion.getConexion();
         PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, usuario.getNombre());
@@ -15,7 +15,7 @@ public class UsuarioDAO {
             return ps.executeUpdate() > 0;
         }
     }
-    public Usuario buscarPorXorreo(String correo) throws SQLException {
+    public Usuario buscarPorCorreo(String correo) throws SQLException {
         String sql = "SELECT * FROM usuarios WHERE correo = ?";
         try(Connection con = Conexion.getConexion();
             PreparedStatement ps = con.prepareStatement(sql)) {
@@ -23,7 +23,7 @@ public class UsuarioDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return new Usuario(
-                            rs.getInt("id_usario"),
+                            rs.getInt("id_usuario"),
                             rs.getString("nombre"),
                             rs.getString("correo"),
                             rs.getString("password_hash"),

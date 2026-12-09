@@ -1,0 +1,5 @@
+host=localhost
+puerto=5432
+nombreBD=trivia_db
+usuario=postgres
+password=CAMBIAR

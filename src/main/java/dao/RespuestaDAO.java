@@ -16,13 +16,13 @@ public class RespuestaDAO {
                 psRespuesta.setInt(2, respuesta.getIdPregunta());
                 psRespuesta.setInt(3, respuesta.getIdOpcion());
                 psRespuesta.setBoolean(4, respuesta.isEsCorrecta());
-                psRespuesta.setInt(5, respuesta.getTiempoRepuesta());
+                psRespuesta.setInt(5, respuesta.getTiempoRespuesta());
                 psRespuesta.setInt(6, respuesta.getPuntosObtenidos());
                 if (psRespuesta.executeUpdate() !=1) {
                     throw new SQLException("No se pudo registrar la respuesta");
                 }
-                ps.Puntaje.setInt(1, respuesta.getPuntosObtenidos());
-                ps.Puntaje.setInt(2, respuesta.getIdParticipante());
+                psPuntaje.setInt(1, respuesta.getPuntosObtenidos());
+                psPuntaje.setInt(2, respuesta.getIdParticipante());
                 if (psPuntaje.executeUpdate() != 1) {
                     throw new SQLException("No se pudo actualizar el puntaje");
                 }

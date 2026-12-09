@@ -8,7 +8,7 @@ import java.util.List;
 
 public class TriviaDAO {
     public int insertar(Trivia trivia) throws SQLException {
-        String sql = "INSERT INTO trivias(id_usuario, titulo, tem, descripcion) VALUES (?, ?, ?, ?) RETURNING id_trivia";
+        String sql = "INSERT INTO trivias(id_usuario, titulo, tema, descripcion) VALUES (?, ?, ?, ?) RETURNING id_trivia";
         try (Connection con = Conexion.getConexion();
             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, trivia.getIdUsuario());
@@ -29,7 +29,7 @@ public class TriviaDAO {
         try (Connection con = Conexion.getConexion();
             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, idUsuario);
-            try (Result rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     Trivia trivia = new Trivia(
                             rs.getInt("id_trivia"),
@@ -37,7 +37,7 @@ public class TriviaDAO {
                             rs.getString("titulo"),
                             rs.getString("tema"),
                             rs.getString("descripcion"),
-                            rs.getTimestamp("fecha_creacion").tolocalDateTime()
+                            rs.getTimestamp("fecha_creacion").toLocalDateTime()
                     );
                     lista.add(trivia);
                 }
