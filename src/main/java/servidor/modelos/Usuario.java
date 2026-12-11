@@ -6,17 +6,15 @@ public class Usuario {
 
     private int idUsuario;
     private String nombre;
-    private String correo;
     private String passwordHash;
     private LocalDateTime fechaRegistro;
 
     public Usuario() {
     }
 
-    public Usuario(int idUsuario, String nombre, String correo, String passwordHash, LocalDateTime fechaRegistro) {
+    public Usuario(int idUsuario, String nombre, String passwordHash, LocalDateTime fechaRegistro) {
         this.idUsuario = idUsuario;
         this.nombre = nombre;
-        this.correo = correo;
         this.passwordHash = passwordHash;
         this.fechaRegistro = fechaRegistro;
     }
@@ -35,14 +33,6 @@ public class Usuario {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
-    }
-
-    public String getCorreo() {
-        return correo;
-    }
-
-    public void setCorreo(String correo) {
-        this.correo = correo;
     }
 
     public String getPasswordHash() {

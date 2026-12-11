@@ -4,4 +4,6 @@ nombreBD=trivia_db
 usuario=postgres
 password=CAMBIAR
 
-tcp.puerto=5443
+tls.keystore=config/keystore.jks
+tls.keystore.password=123456
+tls.puerto=5443

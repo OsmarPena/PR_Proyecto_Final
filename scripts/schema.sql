@@ -3,11 +3,13 @@ BEGIN;
 -- Tabla de usuarios
 CREATE TABLE IF NOT EXISTS usuarios (
     id_usuario SERIAL PRIMARY KEY,
-    nombre VARCHAR(50) NOT NULL,
-    correo VARCHAR(100) NOT NULL UNIQUE,
+    nombre  VARCHAR(20) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- LOWER permite la insensibilidad a mayúsculas y minúsculas
+CREATE UNIQUE INDEX IF NOT EXISTS usuarios_nombre_unico ON usuarios (LOWER(nombre));
 
 -- Tabla de trivias
 CREATE TABLE IF NOT EXISTS trivias (
