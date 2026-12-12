@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
+import java.awt.Dimension;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -14,12 +15,19 @@ import java.awt.event.WindowEvent;
 public class VentanaPrincipal extends JFrame {
     public static final String LOGIN = "login";
     public static final String REGISTRO = "registro";
+    public static final String MENU = "menu";
+    public static final String CREAR_TRIVIA = "crearTrivia";
+
+    private static final Dimension TAM_FORMULARIO = new Dimension(340, 400);
+    private static final Dimension TAM_CREAR_TRIVIA = new Dimension(620, 700);
 
     private final ClienteTLS conexion;
     private final CardLayout cartas = new CardLayout();
     private final JPanel contenedor = new JPanel(cartas);
     private final PanelLogin panelLogin;
     private final PanelRegistro panelRegistro;
+    private final PanelMenu panelMenu;
+    private final PanelCrearTrivia panelCrearTrivia;
     private String pantallaActual = LOGIN;
 
     public VentanaPrincipal(ClienteTLS conexion) {
@@ -28,8 +36,12 @@ public class VentanaPrincipal extends JFrame {
 
         panelLogin = new PanelLogin(this);
         panelRegistro = new PanelRegistro(this);
+        panelMenu = new PanelMenu(this);
+        panelCrearTrivia = new PanelCrearTrivia(this);
         contenedor.add(panelLogin, LOGIN);
         contenedor.add(panelRegistro, REGISTRO);
+        contenedor.add(panelMenu, MENU);
+        contenedor.add(panelCrearTrivia, CREAR_TRIVIA);
 
         setContentPane(contenedor);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -39,15 +51,25 @@ public class VentanaPrincipal extends JFrame {
                 conexion.recibir("{\"accion\":\"SALIR\"}");
             }
         });
-        setSize(340, 400);
+        setSize(TAM_FORMULARIO);
         setResizable(false);
         setLocationRelativeTo(null);
+    }
+
+    // Lo llama PanelLogin cuando el servidor acepta las credenciales
+    public void iniciarSesion(String nombre) {
+        panelMenu.setUsuario(nombre);
+        mostrar(MENU);
     }
 
     // Muestra el panel registrado con ese nombre
     public void mostrar(String pantalla) {
         cartas.show(contenedor, pantalla);
         pantallaActual = pantalla;
+
+        // El formulario de crear trivia necesita más espacio que las demás pantallas
+        setSize(pantalla.equals(CREAR_TRIVIA) ? TAM_CREAR_TRIVIA : TAM_FORMULARIO);
+        setLocationRelativeTo(null);
     }
 
     // Los paneles mandan sus mensajes por aquí hacia el cliente TLS
@@ -61,6 +83,7 @@ public class VentanaPrincipal extends JFrame {
         switch (pantallaActual) {
             case LOGIN -> panelLogin.recibir(json);
             case REGISTRO -> panelRegistro.recibir(json);
+            case CREAR_TRIVIA -> panelCrearTrivia.recibir(json);
         }
     }
 }

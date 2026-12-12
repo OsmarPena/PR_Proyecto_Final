@@ -7,14 +7,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OpcionDAO {
-    public boolean insertar(Opcion opcion) throws SQLException {
+    public void insertar(List<Opcion> opciones, Connection con) throws SQLException {
         String sql = "INSERT INTO opciones(id_pregunta, opcion, es_correcta) VALUES (?, ?, ?)";
-        try (Connection con = Conexion.getConexion();
-            PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, opcion.getIdPregunta());
-            ps.setString(2, opcion.getOpcion());
-            ps.setBoolean(3, opcion.isEsCorrecta());
-            return ps.executeUpdate() > 0;
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            for (Opcion opcion : opciones) {
+                ps.setInt(1, opcion.getIdPregunta());
+                ps.setString(2, opcion.getOpcion());
+                ps.setBoolean(3, opcion.isEsCorrecta());
+                ps.addBatch();
+            }
+            ps.executeBatch();
         }
     }
     public List<Opcion> listarPorPregunta(int idPregunta) throws SQLException {

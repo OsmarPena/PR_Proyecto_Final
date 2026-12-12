@@ -46,7 +46,10 @@ public class PanelLogin extends JPanel {
     // Respuesta del servidor al LOGIN
     public void recibir(JsonObject respuesta) {
         if (esOk(respuesta)) {
-            lblMensaje.setText("Bienvenido, " + respuesta.get("nombre").getAsString());
+            // Sesión iniciada: se limpia el campo de contraseña y se pasa al menú
+            txtPassword.setText("");
+            lblMensaje.setText(" ");
+            ventana.iniciarSesion(respuesta.get("nombre").getAsString());
         } else {
             lblMensaje.setText(traducirError(respuesta.get("codigo").getAsString()));
         }

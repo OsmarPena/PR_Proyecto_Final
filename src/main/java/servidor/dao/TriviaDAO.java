@@ -7,10 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TriviaDAO {
-    public int insertar(Trivia trivia) throws SQLException {
+    public int insertar(Trivia trivia, Connection con) throws SQLException {
         String sql = "INSERT INTO trivias(id_usuario, titulo, tema, descripcion) VALUES (?, ?, ?, ?) RETURNING id_trivia";
-        try (Connection con = Conexion.getConexion();
-            PreparedStatement ps = con.prepareStatement(sql)) {
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, trivia.getIdUsuario());
             ps.setString(2, trivia.getTitulo());
             ps.setString(3, trivia.getTema());
@@ -25,7 +24,7 @@ public class TriviaDAO {
     }
     public List<Trivia> listarPorUsuario(int idUsuario) throws SQLException {
         List<Trivia> lista = new ArrayList<>();
-        String sql = "SELECT * FROM trivias WHERE id_usuario = ?";
+        String sql = "SELECT * FROM trivias WHERE id_usuario = ? ORDER BY fecha_creacion DESC";
         try (Connection con = Conexion.getConexion();
             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, idUsuario);

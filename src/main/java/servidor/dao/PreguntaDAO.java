@@ -7,10 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PreguntaDAO {
-    public int insertar(Pregunta pregunta) throws SQLException {
+    public int insertar(Pregunta pregunta, Connection con) throws SQLException {
         String sql = "INSERT INTO preguntas(id_trivia, pregunta, tiempo_limite, puntos) VALUES (?, ?, ?, ?) RETURNING id_pregunta";
-        try (Connection con = Conexion.getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, pregunta.getIdTrivia());
             ps.setString(2, pregunta.getPregunta());
             ps.setInt(3, pregunta.getTiempoLimite());
