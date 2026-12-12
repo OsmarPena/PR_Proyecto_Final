@@ -49,7 +49,7 @@ public class ClienteTLS {
 
                 // La aplicación empieza aquí, tras un handshake correcto
                 SwingUtilities.invokeLater(() -> {
-                    ventana = new VentanaPrincipal(this);
+                    ventana = new VentanaPrincipal(this, config);
                     ventana.setVisible(true);
                 });
 

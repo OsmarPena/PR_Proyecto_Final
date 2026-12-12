@@ -69,7 +69,10 @@ public class AutenticacionControlador {
                 return error("CREDENCIALES_INVALIDAS");
             }
 
-            sesion.iniciar(usuario);
+            // La contraseña es correcta, pero el usuario ya está dentro desde otra conexión
+            if (!sesion.iniciar(usuario)) {
+                return error("SESION_YA_ACTIVA");
+            }
             return ok(usuario.getIdUsuario(), usuario.getNombre());
 
         } catch (SQLException e) {

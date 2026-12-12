@@ -43,4 +43,11 @@ public class PreguntaDAO {
         }
         return lista;
     }
+
+    public void borrarPorTrivia(int idTrivia, Connection con) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("DELETE FROM preguntas WHERE id_trivia = ?")) {
+            ps.setInt(1, idTrivia);
+            ps.executeUpdate();
+        }
+    }
 }

@@ -55,6 +55,31 @@ public class TriviaService {
         }
     }
 
+    public List<Trivia> listarTrivias(int idUsuario) throws SQLException {
+        return triviaDAO.listarPorUsuario(idUsuario);
+    }
+
+    // true si se borró; false si no existe o no es del usuario
+    public boolean borrarTrivia(int idUsuario, int idTrivia) throws SQLException {
+        try (Connection con = Conexion.getConexion()) {
+            con.setAutoCommit(false);
+            try {
+                if (triviaDAO.esDueno(idTrivia, idUsuario, con)) {
+                    con.rollback();
+                    return false;
+                }
+                opcionDAO.borrarPorTrivia(idTrivia, con);
+                preguntaDAO.borrarPorTrivia(idTrivia, con);
+                triviaDAO.borrar(idTrivia, con);
+                con.commit();
+                return true;
+            } catch (SQLException | RuntimeException e) {
+                con.rollback();
+                throw e;
+            }
+        }
+    }
+
     /*  Para lo que el esquema no puede garantizar. Longitudes, tiempo y puntos son rechaza la
         BD, los límites de uso (como el número de preguntas, por ejemplo) los impone la vista.   */
     private static boolean datosValidos(Trivia trivia, List<PreguntaConOpciones> preguntas) {

@@ -27,6 +27,20 @@ public final class Respuestas {
         return respuesta.toString();
     }
 
+    public static String ok() {
+        JsonObject respuesta = new JsonObject();
+        respuesta.addProperty("estado", "OK");
+        return respuesta.toString();
+    }
+
+    // Lee un campo entero del JSON; null si no existe o no es un número
+    public static Integer entero(JsonObject json, String clave) {
+        JsonElement valor = json.get(clave);
+        if (valor == null || !valor.isJsonPrimitive() || !valor.getAsJsonPrimitive().isNumber())
+            return null;
+        return valor.getAsInt();
+    }
+
     // Respuesta con error: {"estado":"ERROR","codigo":"NOMBRE_EXISTENTE"}
     public static String error(String codigo) {
         JsonObject respuesta = new JsonObject();

@@ -87,4 +87,14 @@ public class PartidaDAO {
             return ps.executeUpdate() > 0;
         }
     }
+
+    // Cancela una partida que aún no empezó (el esquema solo permite ESPERA/EN_CURSO/FINALIZADA)
+    public void cancelar(int idPartida) throws SQLException {
+        String sql = "UPDATE partidas SET estado = 'FINALIZADA', fecha_fin = CURRENT_TIMESTAMP WHERE id_partida = ? AND estado = 'ESPERA'";
+        try (Connection con = Conexion.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idPartida);
+            ps.executeUpdate();
+        }
+    }
 }

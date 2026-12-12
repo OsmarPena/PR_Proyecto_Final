@@ -7,3 +7,5 @@ password=CAMBIAR
 tls.keystore=config/keystore.jks
 tls.keystore.password=123456
 tls.puerto=5443
+
+multicast.puerto=8888

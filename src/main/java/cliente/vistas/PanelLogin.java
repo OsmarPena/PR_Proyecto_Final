@@ -62,6 +62,7 @@ public class PanelLogin extends JPanel {
     public static String traducirError(String codigo) {
         return switch (codigo) {
             case "CREDENCIALES_INVALIDAS" -> "Usuario o contraseña incorrectos";
+            case "SESION_YA_ACTIVA" -> "Ese usuario ya tiene una sesión abierta";
             case "NOMBRE_EXISTENTE" -> "Ese usuario ya está registrado";
             case "FORMATO_INVALIDO" -> "Datos inválidos";
             default -> "Error del servidor";

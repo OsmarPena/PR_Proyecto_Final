@@ -43,4 +43,35 @@ public class ParticipanteDAO {
         }
         return lista;
     }
+
+    // Nombres de los jugadores, en el orden en que se unieron
+    public List<String> listarNombres(int idPartida) throws SQLException {
+        List<String> nombres = new ArrayList<>();
+        String sql = "SELECT u.nombre FROM participantes p JOIN usuarios u ON u.id_usuario = p.id_usuario "
+                + "WHERE p.id_partida = ? ORDER BY p.id_participante";
+        try (Connection con = Conexion.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idPartida);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    nombres.add(rs.getString("nombre"));
+                }
+            }
+        }
+        return nombres;
+    }
+
+    // Un jugador solo puede salirse mientras la partida está en espera
+    // (después tendría respuestas ligadas y la llave foránea lo impediría)
+    public void borrarEnEspera(int idPartida, int idUsuario) throws SQLException {
+        String sql = "DELETE FROM participantes pt USING partidas pa "
+                + "WHERE pt.id_partida = pa.id_partida AND pa.estado = 'ESPERA' "
+                + "AND pt.id_partida = ? AND pt.id_usuario = ?";
+        try (Connection con = Conexion.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idPartida);
+            ps.setInt(2, idUsuario);
+            ps.executeUpdate();
+        }
+    }
 }

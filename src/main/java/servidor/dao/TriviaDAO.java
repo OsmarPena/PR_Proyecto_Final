@@ -44,4 +44,22 @@ public class TriviaDAO {
         }
         return lista;
     }
+
+    public boolean esDueno(int idTrivia, int idUsuario, Connection con) throws SQLException {
+        String sql = "SELECT 1 FROM trivias WHERE id_trivia = ? AND id_usuario = ?";
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idTrivia);
+            ps.setInt(2, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                return !rs.next();
+            }
+        }
+    }
+
+    public void borrar(int idTrivia, Connection con) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("DELETE FROM trivias WHERE id_trivia = ?")) {
+            ps.setInt(1, idTrivia);
+            ps.executeUpdate();
+        }
+    }
 }

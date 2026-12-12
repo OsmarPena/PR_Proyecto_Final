@@ -53,4 +53,12 @@ public class OpcionDAO {
     }
     return false;
     }
+
+    public void borrarPorTrivia(int idTrivia, Connection con) throws SQLException {
+        String sql = "DELETE FROM opciones WHERE id_pregunta IN (SELECT id_pregunta FROM preguntas WHERE id_trivia = ?)";
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idTrivia);
+            ps.executeUpdate();
+        }
+    }
 }
